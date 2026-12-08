@@ -1,0 +1,39 @@
+{
+  "name": "maskback-mcp",
+  "version": "0.1.0",
+  "description": "100% offline, zero-outbound-request local stdio MCP server for deterministic PII redaction and restoration.",
+  "type": "module",
+  "bin": {
+    "maskback-mcp": "./bin/maskback-mcp.mjs"
+  },
+  "scripts": {
+    "test": "node ./tests/synthetic-mcp.test.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml"
+  ],
+  "keywords": [
+    "mcp",
+    "pii",
+    "redaction",
+    "privacy",
+    "offline",
+    "local-first"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/ringng/maskback-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ringng/maskback-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ringng/maskback-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
