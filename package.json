@@ -4,10 +4,10 @@
   "description": "100% offline, zero-outbound-request local stdio MCP server for deterministic PII redaction and restoration.",
   "type": "module",
   "bin": {
-    "maskback-mcp": "./bin/maskback-mcp.mjs"
+    "maskback-mcp": "bin/maskback-mcp.mjs"
   },
   "scripts": {
-    "test": "node ./tests/synthetic-mcp.test.mjs"
+    "test": "node tests/synthetic-mcp.test.mjs"
   },
   "files": [
     "bin/",
