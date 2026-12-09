@@ -1,17 +1,25 @@
 # maskback-mcp
 
-100% network-free, zero-outbound-request local stdio MCP server for deterministic PII redaction and restoration.
+100% local, zero-dependency MCP (`stdio`) server for deterministic reversible PII redaction (`mask_text`) and 1:1 token restoration (`restore_text`).
 
-## Core Guarantees (R1-R5)
-- **R1 - Zero Outbound Requests:** Runs strictly over local stdio. No telemetry, no analytics, no remote API calls.
-- **R2 - Deterministic & Reversible:** Replaces sensitive values and custom terms with stable tokens and restores them 1:1 locally.
-- **R3 - No Install Scripts:** Clean package with zero preinstall / install / postinstall hooks.
-- **R4 - Synthetic-Only Verification:** All tests and fixtures use synthetic placeholder data exclusively.
-- **R5 - Offline-First Workflow:** Pair with MaskBack (https://ringng.github.io/maskback/) standalone offline editions for air-gapped workflows.
+Powered by the MIT-licensed MaskBack core engine (`src/maskback-engine.mjs`).
 
-## Quickstart (Claude Desktop / MCP Clients)
+## Local Privacy Guarantees (R1–R5)
 
-Add to your `claude_desktop_config.json`:
+- **R1 — Zero Outbound Requests:** Pure local regex detection and replacement. No HTTP clients, no `fetch`, no telemetry, no analytics.
+- **R2 — Zero Dependencies & Zero Install Scripts:** Zero runtime npm dependencies and no `preinstall`, `install`, or `postinstall` scripts.
+- **R3 — Local-First `stdio` Execution:** Communicates exclusively over local `stdin`/`stdout` using JSON-RPC 2.0.
+- **R4 — Session-Scoped In-Memory Vault:** Token mappings live strictly in process RAM for the active MCP session and are discarded on exit.
+- **R5 — Deterministic 1:1 Reversible Tokens:** Replaces Emails, Phones, Currency Amounts, Dates, IDs/SSNs/HKIDs, IPv4 addresses, and Custom Terms with consistent tokens (`[EMAIL_1]`, `[AMOUNT_1]`, `[TERM_1]`, etc.) for exact 1:1 restoration.
+
+## Tools
+
+- `mask_text`: Redacts sensitive PII and optional `customTerms` into deterministic tokens.
+- `restore_text`: Restores MaskBack tokens back to their original values from the current session vault.
+
+## Claude Desktop Configuration
+
+Add the following to your `claude_desktop_config.json`:
 
 ```json
 {
@@ -24,15 +32,12 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
-## Security & Trust Model
+## Verify Locally
 
-- **Audit Scope (Published Source Only):** Static security auditing covers the published release source code only (zero outbound network requests, zero external dependencies, and zero `preinstall` / `install` / `postinstall` lifecycle scripts).
-- **Local User Privilege (Not an OS Sandbox):** As a local `stdio` MCP server, `maskback-mcp` runs with your local user account permissions when launched by an MCP client. This does not equate to OS-level sandbox isolation; evaluate running it inside a container or restricted environment if your threat model requires process isolation.
-- **`smithery.yaml` Scope:** The included `smithery.yaml` file is used solely to declare local `stdio` startup arguments and involves no remote or hosted service.
+```bash
+npm test
+```
 
-## Release Integrity (v0.1.0)
+## License
 
-Use the official npm registry hashes below to verify the published `maskback-mcp@0.1.0` tarball offline:
-
-- **shasum (SHA-1):** `75ff071472a665f4846403dae6c8fb6d75af700b`
-- **integrity (SHA-512):** `sha512-H+269BxIVQZHjgDSAphQvBnyDHtnErN1z/VNfIOwR7wdgoTPl7ZAyxwnHHQuCXNzLdziGDcBmA3mQdz1VRv74A==`
+MIT — see [LICENSE](./LICENSE).
